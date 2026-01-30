@@ -1,0 +1,102 @@
+﻿@model Cidenet.Application.DTOs.Empleado.EmpleadoDTO
+
+@{
+    ViewData["Title"] = "Registrar Empleado";
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+
+<h2>Registrar Empleado</h2>
+
+<form asp-controller="Empleado" asp-action="Create" method="post">
+    <div class="form-group">
+        <label asp-for="PrimerNombre"></label>
+        <input asp-for="PrimerNombre" class="form-control" />
+        <span asp-validation-for="PrimerNombre" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="OtroNombre"></label>
+        <input asp-for="OtroNombre" class="form-control" />
+        <span asp-validation-for="OtroNombre" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PrimerApellido"></label>
+        <input asp-for="PrimerApellido" class="form-control" />
+        <span asp-validation-for="PrimerApellido" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SegundoApellido"></label>
+        <input asp-for="SegundoApellido" class="form-control" />
+        <span asp-validation-for="SegundoApellido" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Pais"></label>
+        <select asp-for="Pais"
+                asp-items="ViewBag.Paises"
+                class="form-control">
+            <option value="">Seleccione un país</option>
+        </select>
+        <span asp-validation-for="Pais" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="TipoIdentificacion"></label>
+        <select asp-for="TipoIdentificacion"
+                asp-items="ViewBag.TiposIdentificacion"
+                class="form-control">
+            <option value="">Seleccione un tipo</option>
+        </select>
+        <span asp-validation-for="TipoIdentificacion" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NumeroIdentificacion"></label>
+        <input asp-for="NumeroIdentificacion" class="form-control" />
+        <span asp-validation-for="NumeroIdentificacion" class="text-danger"></span>
+    </div>
+
+
+    <div class="form-group">
+        <label asp-for="Area"></label>
+        <select asp-for="Area"
+                asp-items="ViewBag.Areas"
+                class="form-control">
+            <option value="">Seleccione un área</option>
+        </select>
+        <span asp-validation-for="Area" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="FechaIngreso"></label>
+        <input asp-for="FechaIngreso" class="form-control" type="date" />
+        <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+    </div>
+
+
+    <button type="submit" class="btn btn-success mt-3">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Cancelar</a>
+
+
+</form>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,11 @@
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\bin\Debug\net8.0\Cidenet.Domain.deps.json
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\bin\Debug\net8.0\Cidenet.Domain.dll
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\bin\Debug\net8.0\Cidenet.Domain.pdb
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\obj\Debug\net8.0\Cidenet.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\obj\Debug\net8.0\Cidenet.Domain.AssemblyInfoInputs.cache
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\obj\Debug\net8.0\Cidenet.Domain.AssemblyInfo.cs
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\obj\Debug\net8.0\Cidenet.Domain.csproj.CoreCompileInputs.cache
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\obj\Debug\net8.0\Cidenet.Domain.dll
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\obj\Debug\net8.0\refint\Cidenet.Domain.dll
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\obj\Debug\net8.0\Cidenet.Domain.pdb
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Domain\obj\Debug\net8.0\ref\Cidenet.Domain.dll

@@ -1,0 +1,160 @@
+﻿@model Cidenet.Application.DTOs.Common.ResultadoPaginasDTO<
+       Cidenet.Application.DTOs.Empleado.ListaEmpleadosDTO>
+
+
+@{
+    ViewData["Title"] = "Empleados";
+}
+
+<h2>Empleados</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    Registrar nuevo empleado
+</a>
+
+<nav>
+    <ul class="pagination">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.Pagina ? "active" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@i"
+                   asp-route-PrimerNombre="@ViewBag.Filtro?.PrimerNombre"
+                   asp-route-PrimerApellido="@ViewBag.Filtro?.PrimerApellido"
+                   asp-route-NumeroIdentificacion="@ViewBag.Filtro?.NumeroIdentificacion"
+                   asp-route-Pais="@ViewBag.Filtro?.Pais">
+                    @i
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
+
+
+
+<form method="get" asp-action="Index" class="mb-3">
+    <div class="row">
+
+        <div class="col">
+            <input name="PrimerNombre"
+                   value="@ViewBag.Filtro?.PrimerNombre"
+                   class="form-control"
+                   placeholder="Primer nombre" />
+        </div>
+
+        <div class="col">
+            <input name="PrimerApellido"
+                   value="@ViewBag.Filtro?.PrimerApellido"
+                   class="form-control"
+                   placeholder="Primer apellido" />
+        </div>
+
+        <div class="col">
+            <input name="NumeroIdentificacion"
+                   value="@ViewBag.Filtro?.NumeroIdentificacion"
+                   class="form-control"
+                   placeholder="Identificación" />
+        </div>
+
+        <div class="col">
+            <select name="Pais" class="form-control">
+                <option value="">País</option>
+                @foreach (var p in ViewBag.Paises)
+                {
+                    <option value="@p.Value"
+                            selected="@(ViewBag.Filtro?.Pais?.ToString() == p.Value)">
+                        @p.Text
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div class="col">
+            <button type="submit" class="btn btn-primary">
+                Buscar
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                Limpiar
+            </a>
+        </div>
+
+    </div>
+</form>
+
+
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Primer nombre</th>
+            <th>Otro nombre</th>
+            <th>Primer apellido</th>
+            <th>Segundo apellido</th>
+            <th>Tipo Identificación</th>
+            <th>Numero Identificación</th>
+            <th>Correo</th>
+            <th>País</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model.Items)
+        {
+            <tr>
+                <td>@e.PrimerNombre</td>
+                <td>@e.OtrosNombres</td>
+                <td>@e.PrimerApellido</td>
+                <td>@e.SegundoApellido</td>
+                <td>@e.TipoIdentificacion</td>
+                <td>@e.NumeroIdentificacion</td>
+                <td>@e.CorreoElectronico</td>
+                <td>@e.Pais</td>
+                <td>@e.Estado</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@e.Id">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@e.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        @if (Model.Pagina > 1)
+        {
+            <li class="page-item">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@(Model.Pagina - 1)">
+                    Anterior
+                </a>
+            </li>
+        }
+
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.Pagina ? "active" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@i">
+                    @i
+                </a>
+            </li>
+        }
+
+        @if (Model.Pagina < Model.TotalPages)
+        {
+            <li class="page-item">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-page="@(Model.Pagina + 1)">
+                    Siguiente
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
+

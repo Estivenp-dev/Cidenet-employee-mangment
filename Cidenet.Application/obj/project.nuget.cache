@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "jqK6xKpI8PM=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\tiven\\OneDrive\\Desktop\\PruebaTecnicaCidenet\\Cidenet.Application\\Cidenet.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\tiven\\.nuget\\packages\\fluentvalidation\\12.1.1\\fluentvalidation.12.1.1.nupkg.sha512",
+    "C:\\Users\\tiven\\.nuget\\packages\\fluentvalidation.dependencyinjectionextensions\\12.1.1\\fluentvalidation.dependencyinjectionextensions.12.1.1.nupkg.sha512",
+    "C:\\Users\\tiven\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\2.1.0\\microsoft.extensions.dependencyinjection.abstractions.2.1.0.nupkg.sha512"
+  ],
+  "logs": []
+}

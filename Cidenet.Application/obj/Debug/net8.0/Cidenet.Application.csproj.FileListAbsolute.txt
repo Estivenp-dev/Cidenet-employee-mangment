@@ -1,0 +1,15 @@
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\bin\Debug\net8.0\Cidenet.Application.deps.json
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\bin\Debug\net8.0\Cidenet.Application.dll
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\bin\Debug\net8.0\Cidenet.Application.pdb
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\bin\Debug\net8.0\Cidenet.Domain.dll
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\bin\Debug\net8.0\Cidenet.Domain.pdb
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\obj\Debug\net8.0\Cidenet.Application.csproj.AssemblyReference.cache
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\obj\Debug\net8.0\Cidenet.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\obj\Debug\net8.0\Cidenet.Application.AssemblyInfoInputs.cache
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\obj\Debug\net8.0\Cidenet.Application.AssemblyInfo.cs
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\obj\Debug\net8.0\Cidenet.Application.csproj.CoreCompileInputs.cache
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\obj\Debug\net8.0\Cidenet..8F14F1FB.Up2Date
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\obj\Debug\net8.0\Cidenet.Application.dll
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\obj\Debug\net8.0\refint\Cidenet.Application.dll
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\obj\Debug\net8.0\Cidenet.Application.pdb
+C:\Users\tiven\OneDrive\Desktop\PruebaTecnicaCidenet\Cidenet.Application\obj\Debug\net8.0\ref\Cidenet.Application.dll
