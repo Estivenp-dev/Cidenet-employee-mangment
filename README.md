@@ -1,168 +1,404 @@
-# Sistema de Gestión de Empleados – Cidenet S.A.S.
+# Employee Management .NET
 
-## Descripción General
+Employee management system built with ASP.NET Core MVC, Clean Architecture principles, Entity Framework Core and SQL Server.
 
-Este proyecto es una aplicación web desarrollada en **ASP.NET Core MVC** que permite a Cidenet S.A.S. registrar, consultar, editar y eliminar empleados, cumpliendo estrictamente las reglas de negocio definidas en la prueba técnica.
+## Overview
 
-El sistema reemplaza el manejo manual en hojas de cálculo por una solución estructurada, escalable y mantenible, permitiendo además la reutilización de la información en otros procesos de Talento Humano.
+Employee Management .NET is a web application designed to centralize and manage employee information through a structured business workflow.
 
----
+The system provides functionality for creating, consulting, updating and deleting employee records, while applying business validations to maintain data consistency and prevent duplicated information.
 
-##  Arquitectura
+The application separates presentation, application logic, domain entities and infrastructure concerns, providing a maintainable structure for evolving the system as new business requirements are introduced.
 
-La aplicación está desarrollada siguiendo principios de **Clean Architecture**, con separación clara de responsabilidades:
+## Key Features
 
-Presentation (MVC)
-│
-├── Controllers
-├── Views
-│
-Application
-│
-├── DTOs
-├── Exepciones
-├── Helpers
-├── Interfaces
-├── Servicios
-│
-Domain
-│
-├── Entidades
-├── Enums
-│
-Infrastructure
-│
-├── Migraciones
-├── Persistence (DbContext)
-├── Repositorios
-│
-Tests
-│
-├── Servicios
+* Employee registration
+* Employee listing
+* Employee search and filtering
+* Employee information update
+* Employee deletion with confirmation
+* Business rule validation
+* Automatic email generation
+* Unique email handling
+* Pagination
+* Exception handling
+* SQL Server persistence
+* Entity Framework Core migrations
+* Unit testing for application services
+* Layered application architecture
 
+## Application Workflow
 
+The application follows a simple employee management workflow:
 
-### Beneficios de esta arquitectura
+```text
+                 ┌──────────────────┐
+                 │  Employee Data   │
+                 └────────┬─────────┘
+                          │
+                          ▼
+                ┌─────────────────────┐
+                │ Business Validation │
+                └──────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │     Persistence     │
+                │     SQL Server      │
+                └──────────┬──────────┘
+                           │
+                           ▼
+                ┌─────────────────────┐
+                │ Employee Management │
+                │  Search / Update /  │
+                │  Delete / Create    │
+                └─────────────────────┘
+```
 
-- Bajo acoplamiento
-- Alta mantenibilidad
-- Facilidad para pruebas unitarias
-- Escalabilidad futura
-- Separación clara entre lógica de negocio y acceso a datos
+Business rules are handled within the application layer rather than directly inside the presentation layer.
 
----
+## Architecture
 
-## Tecnologías Utilizadas
+The project follows a layered architecture inspired by Clean Architecture principles.
 
-- **.NET 8**
-- **ASP.NET Core MVC**
-- **Entity Framework Core**
-- **SQL Server**
-- **Bootstrap** (UI)
-- **C# 12**
+The main objective is to keep business logic independent from the presentation and persistence concerns.
 
----
+```text
+┌────────────────────────────────────────┐
+│              Web / MVC                 │
+│                                        │
+│ Controllers · Views · ViewModels       │
+└──────────────────────┬─────────────────┘
+                       │
+                       ▼
+┌────────────────────────────────────────┐
+│             Application                │
+│                                        │
+│ DTOs · Services · Interfaces           │
+│ Helpers · Exceptions                   │
+└──────────────────────┬─────────────────┘
+                       │
+                       ▼
+┌────────────────────────────────────────┐
+│                Domain                  │
+│                                        │
+│ Entities · Enums · Business Concepts   │
+└──────────────────────┬─────────────────┘
+                       │
+                       ▼
+┌────────────────────────────────────────┐
+│             Infrastructure             │
+│                                        │
+│ Repositories · DbContext · Migrations  │
+│ SQL Server / Entity Framework Core     │
+└────────────────────────────────────────┘
+```
 
-##  Funcionalidades Implementadas
+### Domain
 
-- Registro de empleados con validaciones de negocio
-- Generación automática y única de correo electrónico
-- Listado de empleados
-- Filtros dinámicos por múltiples campos
-- Paginación (10 registros por página)
-- Edición de empleados con regeneración de correo si aplica
-- Eliminación de empleados con confirmación
-- Manejo de excepciones
-- Interfaz web amigable
+Contains the core entities and domain concepts used by the application.
 
----
+This layer represents the business model without depending on the web interface or database implementation.
 
-##  Requisitos del Sistema
+### Application
 
-### Para ejecución local
+Contains the application's use-case logic and business orchestration.
 
-- .NET SDK 8.0 o superior
-- SQL Server 
-- Visual Studio 2022  o VS Code
-- Git
+Responsibilities include:
 
+* Application services
+* DTOs
+* Interfaces
+* Business validations
+* Exception handling
+* Application helpers
 
----
+### Infrastructure
 
-## Instalación y Ejecución Local
+Contains the persistence implementation and infrastructure-specific components.
 
-### 1. Clonar el repositorio
+Responsibilities include:
+
+* Entity Framework Core
+* SQL Server integration
+* Database context
+* Repository implementations
+* Database migrations
+
+### Web
+
+Contains the ASP.NET Core MVC presentation layer.
+
+Responsibilities include:
+
+* Controllers
+* Views
+* View models
+* User interaction
+* Request and response handling
+
+## Business Rules
+
+The application applies business rules during employee operations to maintain data integrity.
+
+Examples include:
+
+* Preventing duplicated identification records.
+* Generating employee email addresses automatically.
+* Ensuring generated email addresses remain unique.
+* Validating employee information before persistence.
+* Applying business validations when employee information is updated.
+* Handling invalid operations through application-level exceptions.
+
+These rules are implemented within the application layer instead of being coupled to the MVC views.
+
+## Employee Management
+
+The system provides the main operations required to manage employee information.
+
+### Create
+
+Users can register new employees through the web interface.
+
+The application validates the submitted information before storing the employee in the database.
+
+### Read
+
+Employees can be displayed through a paginated listing.
+
+The system also supports filtering to facilitate employee searches.
+
+### Update
+
+Existing employee information can be modified while maintaining the application's business rules.
+
+When relevant employee information changes, the email generation logic can be reapplied to maintain consistency.
+
+### Delete
+
+Employees can be removed through the web interface with confirmation before the operation is completed.
+
+## Email Generation
+
+The application includes automatic employee email generation.
+
+When an employee is registered, the system generates an email address based on the employee's information.
+
+The application also handles scenarios where the generated address already exists, ensuring that each employee receives a unique email address.
+
+This logic is implemented as part of the application business rules rather than being handled directly by the presentation layer.
+
+## Pagination and Filtering
+
+The employee listing supports pagination to avoid loading the complete dataset into a single view.
+
+The application also provides filtering capabilities based on employee information, allowing users to locate records more efficiently.
+
+## Error Handling
+
+Application-level exceptions are used to handle invalid operations and business rule violations.
+
+This keeps error handling separated from the presentation concerns and allows controllers to focus primarily on request handling and view interaction.
+
+## Testing
+
+The repository includes unit tests focused on application services and business rules.
+
+The tests cover scenarios such as:
+
+* Preventing duplicated identification records.
+* Generating unique employee email addresses.
+* Successfully creating an employee when all validations are satisfied.
+
+Testing is isolated from external infrastructure by using mocked dependencies.
+
+### Testing Stack
+
+* xUnit
+* Moq
+* FluentAssertions
+* Native xUnit assertions
+
+Run the test suite with:
 
 ```bash
-git clone https://github.com/Estivenp-dev/Cidenet-employee-mangment.git
-cd repositorio
+dotnet test
+```
 
-2. Configurar la cadena de conexión
-Editar el archivo appsettings.json:
+## Technology Stack
 
+| Category             | Technology                                           |
+| -------------------- | ---------------------------------------------------- |
+| Language             | C# 12                                                |
+| Framework            | ASP.NET Core MVC                                     |
+| Runtime              | .NET 8                                               |
+| ORM                  | Entity Framework Core                                |
+| Database             | SQL Server                                           |
+| UI                   | Razor Views, HTML, CSS, Bootstrap                    |
+| Architecture         | Layered Architecture / Clean Architecture principles |
+| Data Access          | Repository Pattern                                   |
+| Testing              | xUnit, Moq, FluentAssertions                         |
+| Dependency Injection | ASP.NET Core built-in DI                             |
+
+## Project Structure
+
+```text
+employee-management-dotnet/
+│
+├── Cidenet.Application/
+│   ├── DTOs/
+│   ├── Excepciones/
+│   ├── Helpers/
+│   ├── Interfaces/
+│   └── Servicios/
+│
+├── Cidenet.Domain/
+│   ├── Entidades/
+│   └── Enums/
+│
+├── Cidenet.Infraestructure/
+│   ├── Migrations/
+│   ├── Persistencia/
+│   └── Repositorios/
+│
+├── PruebaCidenet.Web/
+│   ├── Controllers/
+│   ├── Models/
+│   ├── Views/
+│   ├── wwwroot/
+│   └── Program.cs
+│
+├── Cidenet.Application.Tests/
+│
+├── .gitignore
+└── README.md
+```
+
+> The project structure reflects the current repository organization. Some project and folder names retain their original naming conventions.
+
+## Database
+
+The application uses SQL Server as its persistence layer and Entity Framework Core for object-relational mapping and database migrations.
+
+The database stores employee information and supports the persistence operations required by the application.
+
+Entity Framework Core migrations are included in the Infrastructure layer.
+
+## Getting Started
+
+### Prerequisites
+
+Before running the application, make sure you have:
+
+* .NET 8 SDK or later
+* SQL Server
+* Visual Studio 2022 or VS Code
+* Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Estivenp-dev/employee-management-dotnet.git
+cd employee-management-dotnet
+```
+
+### Configure the Database
+
+Configure the SQL Server connection string in the web application's configuration.
+
+For example:
+
+```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "Server=.;Database=CidenetDB;Trusted_Connection=True;TrustServerCertificate=True"
+    "DefaultConnection": "Server=.;Database=EmployeeManagement;Trusted_Connection=True;TrustServerCertificate=True"
   }
 }
+```
 
-3. Aplicar migraciones de base de datos
-Desde la Consola del Administrador de Paquetes en Visual Studio:
--Update-Database
+Adjust the connection string according to your local SQL Server configuration.
 
-O desde la terminal:
--dotnet ef database update
+### Restore Dependencies
 
-Esto creará automáticamente la base de datos y las tablas necesarias.
+```bash
+dotnet restore
+```
 
-4. Ejecutar la aplicación
+### Apply Database Migrations
+
+Run:
+
+```bash
+dotnet ef database update
+```
+
+If the Entity Framework Core CLI is not installed:
+
+```bash
+dotnet tool install --global dotnet-ef
+```
+
+### Run the Application
+
+```bash
 dotnet run
+```
 
----
+Alternatively, open the solution in Visual Studio and run the web project.
 
-## Pruebas Unitarias
+### Run Tests
 
-El proyecto incluye pruebas unitarias enfocadas en la capa Application, donde reside la lógica de negocio principal del sistema.
-
-Las pruebas fueron implementadas siguiendo buenas prácticas, aislando la lógica del acceso a datos mediante el uso de mocks, sin depender de infraestructura externa.
-
-# Objetivo de las pruebas
-Validar las reglas de negocio críticas del proceso de creación de empleados, garantizando la integridad de la información y el correcto funcionamiento ante escenarios válidos e inválidos.
-
-# Casos de prueba cubiertos
-No permite registrar un empleado con tipo y número de identificación duplicados.
-
-Genera automáticamente un correo electrónico único cuando el correo base ya existe.
-
-Permite la creación exitosa de un empleado cuando se cumplen todas las validaciones.
-
-Tecnologías utilizadas en pruebas
-xUnit como framework de pruebas.
-
-Moq para la simulación de dependencias (repositorios).
-
-FluentAssertions y aserciones nativas de xUnit.
-
-Ejecución de las pruebas
-Las pruebas pueden ejecutarse desde la raíz del proyecto con el siguiente comando:
-
+```bash
 dotnet test
-O directamente desde Visual Studio utilizando el Explorador de pruebas.
+```
 
-## Notas Finales
-Este proyecto fue desarrollado priorizando:
+## Design Principles
 
-Código limpio y mantenible
+The project applies several software engineering principles:
 
-Cumplimiento estricto de reglas de negocio
+* Separation of concerns
+* Dependency inversion
+* Single responsibility
+* Application-level business rules
+* Repository abstraction
+* Service-based application logic
+* Dependency injection
+* Domain isolation
+* Presentation and persistence separation
+* Automated unit testing
 
-Buenas prácticas de arquitectura
+## What This Project Demonstrates
 
-Separación de responsabilidades
+This project demonstrates practical experience building a structured .NET web application with:
 
-Facilidad de pruebas y extensibilidad
+* C#
+* .NET 8
+* ASP.NET Core MVC
+* Entity Framework Core
+* SQL Server
+* Clean Architecture principles
+* Layered architecture
+* Repository Pattern
+* Application Services
+* DTOs
+* Dependency Injection
+* Business rule validation
+* Exception handling
+* Unit testing
+* Pagination and filtering
+* Database migrations
 
-Autor
-Estiven Parra
-Prueba Técnica – Cidenet S.A.S.
-Desarrollador de Software
+## Project Status
+
+This project is maintained as a portfolio application demonstrating the design and implementation of an employee management system using the .NET ecosystem.
+
+The repository focuses on application architecture, business logic, persistence and maintainable software development practices.
+
+## Author
+
+**Estiven Parra**
+
+Full Stack Developer | Backend | AI-Assisted Software Engineering
+
+* LinkedIn: https://www.linkedin.com/in/estivenparradev/
+* GitHub: https://github.com/Estivenp-dev
